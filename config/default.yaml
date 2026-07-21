@@ -1,0 +1,47 @@
+embedding:
+  model: google/gemini-embedding-2
+  dimension: 1536
+  requests_per_second: 5
+  voyage_model: voyage-4-large
+  voyage_dimension: 1024
+  voyage_requests_per_second: 3
+retrieval:
+  dense_top_k: 40
+  lexical_top_k: 40
+  fused_top_k: 30
+  final_top_k: 8
+  rrf_k: 60
+  max_query_rewrites: 1
+  parallel_workers: 4
+  max_chunks_per_document: 3
+  max_chunks_per_family: 4
+agent:
+  max_searches: 2
+llama_index:
+  max_catalog_documents: 6
+  max_content_chunks: 8
+  context_token_limit: 6000
+  num_output: 1024
+agno:
+  max_documents: 8
+  num_output: 1024
+knowledge:
+  manifest_path: data/manifests/knowledge.yaml
+reranking:
+  model: rerank-2.5
+  requests_per_minute: 3
+  candidate_limit: 8
+  token_limit: 3000
+  max_queue_seconds: 2
+postgres:
+  pool_min_size: 1
+  pool_max_size: 8
+  pool_timeout_seconds: 10
+qdrant:
+  url: http://localhost:6333
+  collection: advanced-rag-gemini-embedding-2-1536
+  timeout_seconds: 30
+  bm25_language: portuguese
+parsing:
+  chunk_size: 500
+  chunk_overlap: 75

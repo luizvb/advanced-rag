@@ -1,0 +1,13 @@
+name: docling-qdrant
+target_name: qdrant-default
+parser: docling
+embedding: openrouter-gemini
+embedding_model: google/gemini-embedding-2
+embedding_dimension: 1536
+chunker: langchain-hierarchical
+chunk_size: 500
+chunk_overlap: 75
+reranker: voyage
+backend: qdrant
+qdrant_collection: advanced-rag-gemini-embedding-2-1536
+knowledge_manifest_path: data/manifests/knowledge.yaml

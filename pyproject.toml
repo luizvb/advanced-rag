@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "advanced-rag"
+version = "0.1.0"
+description = "A production-minded laboratory for advanced, backend-agnostic RAG pipelines."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "httpx>=0.28,<1",
+  "langchain-text-splitters>=1.0,<2",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.9,<3",
+  "pyyaml>=6.0,<7",
+  "tiktoken>=0.9,<1",
+  "tenacity>=9.1,<10",
+  "typer>=0.16,<1",
+]
+
+[project.optional-dependencies]
+docling = ["docling>=2.0,<3"]
+llama-cloud = ["llama-cloud>=1.0,<2"]
+postgres = [
+  "alembic>=1.16,<2",
+  "pgvector>=0.4,<1",
+  "psycopg[binary,pool]>=3.2,<4",
+  "sqlalchemy>=2.0,<3",
+]
+pinecone = []
+qdrant = ["qdrant-client>=1.16.2,<2"]
+llama-index = ["llama-index-core>=0.12,<1"]
+google-adk = ["google-adk>=2,<3", "litellm>=1.83,<1.90"]
+agno = ["agno[openai]>=2.7,<3"]
+dashboard = ["streamlit>=1.37,<2"]
+all = [
+  "docling>=2.0,<3",
+  "llama-cloud>=1.0,<2",
+  "alembic>=1.16,<2",
+  "pgvector>=0.4,<1",
+  "psycopg[binary,pool]>=3.2,<4",
+  "sqlalchemy>=2.0,<3",
+  "qdrant-client>=1.16.2,<2",
+  "llama-index-core>=0.12,<1",
+  "google-adk>=2,<3",
+  "litellm>=1.83,<1.90",
+  "agno[openai]>=2.7,<3",
+  "streamlit>=1.37,<2",
+]
+dev = [
+  "pyright>=1.1.400,<2",
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.0,<2",
+  "pytest-cov>=6.2,<7",
+  "respx>=0.22,<1",
+  "ruff>=0.12,<1",
+]
+
+[project.scripts]
+advanced-rag = "advanced_rag.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/advanced_rag"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+reportMissingTypeStubs = false
+reportMissingImports = false
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "external: calls a paid or remote external API",
+  "integration: requires local infrastructure",
+]

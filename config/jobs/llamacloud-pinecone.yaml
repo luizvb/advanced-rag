@@ -1,0 +1,14 @@
+name: llamacloud-pinecone
+target_name: pinecone-default
+parser: llama-cloud
+embedding: openrouter-gemini
+embedding_model: google/gemini-embedding-2
+embedding_dimension: 1536
+chunker: langchain-hierarchical
+chunk_size: 500
+chunk_overlap: 75
+reranker: none
+backend: pinecone
+pinecone_index: advanced-rag-gemini-embedding-2-1536
+pinecone_namespace: default
+knowledge_manifest_path: data/manifests/knowledge.yaml

@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: advanced_rag
+      POSTGRES_USER: advanced_rag
+      POSTGRES_PASSWORD: advanced_rag
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U advanced_rag -d advanced_rag"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - advanced-rag-postgres:/var/lib/postgresql/data
+  qdrant:
+    image: qdrant/qdrant:v1.18.3
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/6333;
+          printf 'GET /healthz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3;
+          grep -q '200 OK' <&3
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    volumes:
+      - advanced-rag-qdrant:/qdrant/storage
+
+volumes:
+  advanced-rag-postgres:
+  advanced-rag-qdrant:
